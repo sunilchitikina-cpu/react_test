@@ -55,10 +55,10 @@ export default function App() {
         setError(err.message)
         setLoading(false)
       })
-  })
+  }, [])
 
   const categories = ['all', ...new Set(products.map(p => p.category))]
-  const filtered = filter === 'all' ? products : products.filter(p => p.category !== filter)
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter)
 
   return (
     <div className="shop">
